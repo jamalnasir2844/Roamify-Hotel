@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roamify - Stay Details</title>
+  <!-- Google & FontAwesome Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Sticky Glass Header Navbar -->
+  <header class="scrolled">
+    <div class="container navbar">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-paper-plane"></i>
+        <span>Roamify</span>
+      </a>
+      
+      <nav>
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="search.html" class="nav-link">Explore</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Auth menu placeholder -->
+      <div id="nav-auth-container" class="nav-actions">
+        <a href="auth.html" class="glow-btn" style="padding: 10px 22px; font-size: 0.9rem; border-radius: 30px;">
+          <i class="fa-solid fa-right-to-bracket"></i> Sign In
+        </a>
+      </div>
+
+      <div class="mobile-toggle" id="mobile-toggle">
+        <i class="fa-solid fa-bars"></i>
+      </div>
+    </div>
+  </header>
+
+  <!-- Details Content Container -->
+  <div class="container details-page-layout" id="details-main-container">
+    
+    <!-- Header Title Info -->
+    <div class="details-header">
+      <div class="details-title-area">
+        <h1 id="hotel-name">Loading Stays...</h1>
+        <div class="details-meta">
+          <span class="details-rating" id="hotel-rating-badge">
+            <i class="fa-solid fa-star"></i> <span id="hotel-rating">4.8</span>
+          </span>
+          <span>
+            <i class="fa-solid fa-location-dot" style="color: var(--primary); margin-right: 4px;"></i>
+            <span id="hotel-location">Global</span>
+          </span>
+        </div>
+      </div>
+      <div class="details-price-tag">
+        <span class="amount" id="hotel-price-per-night">$0</span>
+        <span style="color: var(--text-muted); font-size: 0.9rem; display: block;">/ night</span>
+      </div>
+    </div>
+
+    <!-- Image Gallery Grid -->
+    <div class="gallery-grid" id="hotel-gallery-container">
+      <img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?auto=format&fit=crop&w=1200&q=80" class="gallery-main" id="gallery-main-img" alt="Main Hotel View">
+      <div class="gallery-thumbnails">
+        <img src="https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=600&q=80" class="gallery-thumb" id="gallery-thumb-1" alt="Hotel View Thumbnail 1">
+        <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=600&q=80" class="gallery-thumb" id="gallery-thumb-2" alt="Hotel View Thumbnail 2">
+      </div>
+    </div>
+
+    <!-- Main Content Details Columns -->
+    <div class="details-content-grid">
+      
+      <!-- Left Column: Hotel Info & Reviews -->
+      <div class="details-main-info">
+        
+        <!-- About Box -->
+        <div class="details-card-box glass">
+          <h3 class="details-card-title">Experience the Luxury</h3>
+          <p id="hotel-description" style="color: var(--text-muted); line-height: 1.8; font-size: 1.05rem;">
+            Loading stay details...
+          </p>
+        </div>
+
+        <!-- Amenities Box -->
+        <div class="details-card-box glass">
+          <h3 class="details-card-title">Amenities Included</h3>
+          <div class="amenities-list" id="hotel-amenities">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Reviews Box -->
+        <div class="details-card-box glass">
+          <h3 class="details-card-title">Guest Reviews</h3>
+          
+          <!-- Add Review Form (visible only for authenticated users) -->
+          <div id="add-review-section" style="margin-bottom: 40px; border-bottom: 1px solid var(--border-glass); padding-bottom: 30px;">
+            <h4 style="font-size: 1.15rem; margin-bottom: 12px;"><i class="fa-solid fa-pen-fancy" style="color: var(--primary); margin-right: 8px;"></i> Write a Review</h4>
+            
+            <div id="review-unauth-msg" class="glass" style="padding: 20px; border-radius: var(--radius-md); text-align: center; border: 1.5px dashed var(--border-glass);">
+              <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 14px;">You must be logged in to write a review and upload a stay image.</p>
+              <a href="auth.html" class="glow-btn" style="padding: 8px 20px; font-size: 0.85rem; border-radius: 20px;">
+                <i class="fa-solid fa-right-to-bracket"></i> Sign In to Review
+              </a>
+            </div>
+
+            <!-- Review Form -->
+            <form id="hotel-review-form" class="review-form" style="display: none;">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 0.9rem; font-weight: 700; color: var(--text-muted);">Your Rating:</span>
+                <div class="review-rating-selector" id="rating-star-selector">
+                  <i class="fa-solid fa-star" data-rating="1"></i>
+                  <i class="fa-solid fa-star" data-rating="2"></i>
+                  <i class="fa-solid fa-star" data-rating="3"></i>
+                  <i class="fa-solid fa-star" data-rating="4"></i>
+                  <i class="fa-solid fa-star" data-rating="5"></i>
+                </div>
+              </div>
+
+              <textarea id="review-comment" class="review-textarea" placeholder="Tell us about your premium stay, the amenities, the views..." required></textarea>
+
+              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+                <!-- Cloudinary upload trigger -->
+                <div class="file-upload-btn-container">
+                  <label for="review-file-input" class="file-upload-btn">
+                    <i class="fa-solid fa-camera"></i> <span id="file-upload-label">Add Stay Photo</span>
+                  </label>
+                  <input type="file" id="review-file-input" accept="image/*" style="display: none;">
+                  <span id="review-img-status" style="font-size: 0.8rem; color: var(--primary); font-weight: 600;"></span>
+                </div>
+
+                <button type="submit" id="submit-review-btn" class="glow-btn" style="padding: 10px 20px; font-size: 0.9rem; border-radius: var(--radius-sm);">
+                  <i class="fa-solid fa-paper-plane"></i> Submit Review
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Reviews Ledger -->
+          <div class="reviews-container" id="hotel-reviews-ledger">
+            <!-- Dynamic reviews list -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Column: Sticky Date & Pricing Breakdown Booking Sidebar -->
+      <aside>
+        <div class="booking-sidebar-card glass">
+          <h3 style="font-size: 1.4rem; margin-bottom: 24px;">Reserve Your Stay</h3>
+          
+          <form id="sidebar-booking-form" class="sidebar-booking-form">
+            <div class="sidebar-date-box">
+              <div class="search-input-group">
+                <label for="book-checkin">Check-in</label>
+                <div class="search-input-wrapper" style="margin-left: 0;">
+                  <input type="date" id="book-checkin" class="booking-input" style="padding-left: 12px;" required>
+                </div>
+              </div>
+              <div class="search-input-group">
+                <label for="book-checkout">Check-out</label>
+                <div class="search-input-wrapper" style="margin-left: 0;">
+                  <input type="date" id="book-checkout" class="booking-input" style="padding-left: 12px;" required>
+                </div>
+              </div>
+            </div>
+
+            <div class="search-input-group">
+              <label for="book-guests">Guests</label>
+              <div class="search-input-wrapper" style="margin-left: 0;">
+                <select id="book-guests" class="booking-input" style="padding-left: 12px; cursor: pointer;">
+                  <option value="1">1 Guest</option>
+                  <option value="2" selected>2 Guests</option>
+                  <option value="3">3 Guests</option>
+                  <option value="4">4 Guests</option>
+                  <option value="5">5 Guests</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Dynamic Invoice Summary details -->
+            <div class="sidebar-price-info" id="sidebar-price-info" style="display: none; margin-top: 20px;">
+              <div class="sidebar-price-row">
+                <span id="price-calculation-nights">$0 x 0 nights</span>
+                <span id="price-subtotal">$0</span>
+              </div>
+              <div class="sidebar-price-row">
+                <span>Resort & Local Taxes (12%)</span>
+                <span id="price-taxes">$0</span>
+              </div>
+              <div class="sidebar-price-row total">
+                <span>Total Budget</span>
+                <span id="price-total">$0</span>
+              </div>
+            </div>
+
+            <button type="submit" class="glow-btn" style="width: 100%; justify-content: center; height: 50px; margin-top: 12px;">
+              <i class="fa-solid fa-credit-card"></i> Book Stay Now
+            </button>
+          </form>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <!-- Firebase Scripts -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <!-- Main scripts -->
+  <script src="firebase-config.js"></script>
+  <script src="hotels-data.js"></script>
+  <script src="script.js"></script>
+
+  <!-- Page specific interactive script -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Fetch current Hotel object based on URL query parameter `?id=...`
+      const params = new URLSearchParams(window.location.search);
+      const hotelId = params.get("id") || "h1";
+      
+      const hotel = window.hotelsData ? window.hotelsData.find(h => h.id === hotelId) : null;
+      if (!hotel) {
+        document.getElementById("details-main-container").innerHTML = `
+          <div class="empty-state" style="margin-top:100px;">
+            <i class="fa-solid fa-triangle-exclamation" style="color:var(--danger);"></i>
+            <h3>Stay Not Found</h3>
+            <p>The travel booking stay profile you requested is not listed in our database.</p>
+            <a href="search.html" class="glow-btn">Back to Explore</a>
+          </div>
+        `;
+        return;
+      }
+
+      // Populate basic values
+      document.getElementById("hotel-name").textContent = hotel.name;
+      document.getElementById("hotel-rating").textContent = hotel.rating;
+      document.getElementById("hotel-location").textContent = hotel.location;
+      document.getElementById("hotel-price-per-night").textContent = `$${hotel.price}`;
+      document.getElementById("hotel-description").textContent = hotel.description;
+
+      // Populate custom amenities icons
+      const amenityIcons = {
+        WiFi: '<i class="fa-solid fa-wifi"></i>',
+        Pool: '<i class="fa-solid fa-water-ladder"></i>',
+        Spa: '<i class="fa-solid fa-spa"></i>',
+        Gym: '<i class="fa-solid fa-dumbbell"></i>',
+        AC: '<i class="fa-solid fa-snowflake"></i>',
+        Restaurant: '<i class="fa-solid fa-utensils"></i>',
+        Bar: '<i class="fa-solid fa-glass-martini-alt"></i>',
+        Fireplace: '<i class="fa-solid fa-fire"></i>',
+        Breakfast: '<i class="fa-solid fa-coffee"></i>',
+        "Room Service": '<i class="fa-solid fa-bell"></i>',
+        "Safari Tours": '<i class="fa-solid fa-paw"></i>',
+        "All-Inclusive": '<i class="fa-solid fa-umbrella-beach"></i>',
+        "Hot Tub": '<i class="fa-solid fa-hot-tub-person"></i>',
+        "Private Beach": '<i class="fa-solid fa-umbrella-beach"></i>',
+        "Rooftop Lounge": '<i class="fa-solid fa-building"></i>',
+        "Smart TV": '<i class="fa-solid fa-tv"></i>'
+      };
+
+      const amenitiesBox = document.getElementById("hotel-amenities");
+      if (amenitiesBox) {
+        amenitiesBox.innerHTML = hotel.amenities.map(name => `
+          <div class="amenity-item">
+            ${amenityIcons[name] || '<i class="fa-solid fa-check"></i>'}
+            <span>${name}</span>
+          </div>
+        `).join('');
+      }
+
+      // Populate gallery images
+      const mainImg = document.getElementById("gallery-main-img");
+      const thumb1 = document.getElementById("gallery-thumb-1");
+      const thumb2 = document.getElementById("gallery-thumb-2");
+
+      if (hotel.gallery && hotel.gallery.length >= 3) {
+        mainImg.src = hotel.gallery[0];
+        thumb1.src = hotel.gallery[1];
+        thumb2.src = hotel.gallery[2];
+        
+        // Interactive Gallery swap action
+        const initGalleryClicks = (thumb) => {
+          thumb.addEventListener("click", () => {
+            const currentMain = mainImg.src;
+            mainImg.src = thumb.src;
+            thumb.src = currentMain;
+          });
+        };
+        initGalleryClicks(thumb1);
+        initGalleryClicks(thumb2);
+      }
+
+      // 2. Interactive Booking Price Calculator
+      const bookCheckin = document.getElementById("book-checkin");
+      const bookCheckout = document.getElementById("book-checkout");
+      const bookGuests = document.getElementById("book-guests");
+      const sidebarPriceInfo = document.getElementById("sidebar-price-info");
+      
+      const calcNightsTitle = document.getElementById("price-calculation-nights");
+      const calcSubtotal = document.getElementById("price-subtotal");
+      const calcTaxes = document.getElementById("price-taxes");
+      const calcTotal = document.getElementById("price-total");
+
+      const todayString = new Date().toISOString().split("T")[0];
+      bookCheckin.min = todayString;
+
+      bookCheckin.addEventListener("change", () => {
+        bookCheckout.min = bookCheckin.value;
+        calculateTotalInvoice();
+      });
+      bookCheckout.addEventListener("change", calculateTotalInvoice);
+      bookGuests.addEventListener("change", calculateTotalInvoice);
+
+      function calculateTotalInvoice() {
+        const cin = bookCheckin.value;
+        const cout = bookCheckout.value;
+
+        if (!cin || !cout) {
+          sidebarPriceInfo.style.display = "none";
+          return;
+        }
+
+        const date1 = new Date(cin);
+        const date2 = new Date(cout);
+        const diffTime = Math.abs(date2 - date1);
+        const diffNights = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+        if (diffNights <= 0) {
+          sidebarPriceInfo.style.display = "none";
+          return;
+        }
+
+        const basePrice = hotel.price;
+        const subtotal = basePrice * diffNights;
+        const taxes = Math.round(subtotal * 0.12);
+        const total = subtotal + taxes;
+
+        calcNightsTitle.textContent = `$${basePrice} x ${diffNights} night${diffNights > 1 ? 's' : ''}`;
+        calcSubtotal.textContent = `$${subtotal}`;
+        calcTaxes.textContent = `$${taxes}`;
+        calcTotal.textContent = `$${total}`;
+
+        sidebarPriceInfo.style.display = "block";
+      }
+
+      // Handle direct booking widget redirect
+      const bookingForm = document.getElementById("sidebar-booking-form");
+      if (bookingForm) {
+        bookingForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const cin = bookCheckin.value;
+          const cout = bookCheckout.value;
+          const guests = bookGuests.value;
+
+          if (!cin || !cout) {
+            window.showToast("Please select your stay dates.", "error");
+            return;
+          }
+
+          window.location.href = `booking.html?id=${hotel.id}&checkin=${cin}&checkout=${cout}&guests=${guests}`;
+        });
+      }
+
+      // 3. Firestore Persistent Review System with Cloudinary image upload
+      const reviewUnauthMsg = document.getElementById("review-unauth-msg");
+      const reviewForm = document.getElementById("hotel-review-form");
+      const ratingStars = document.querySelectorAll("#rating-star-selector i");
+      const reviewFileInput = document.getElementById("review-file-input");
+      const reviewImgStatus = document.getElementById("review-img-status");
+      const uploadLabel = document.getElementById("file-upload-label");
+      const reviewsLedger = document.getElementById("hotel-reviews-ledger");
+
+      let currentSelectedRating = 5; // Default rating
+      let uploadedCloudinaryUrl = ""; // Holds uploaded review image
+
+      // Listen for authenticated user to swap write form
+      if (typeof auth !== "undefined") {
+        auth.onAuthStateChanged(user => {
+          if (user) {
+            reviewUnauthMsg.style.display = "none";
+            reviewForm.style.display = "flex";
+          } else {
+            reviewUnauthMsg.style.display = "block";
+            reviewForm.style.display = "none";
+          }
+        });
+      }
+
+      // Interactive Star Rating selector
+      ratingStars.forEach(star => {
+        // Init active state up to 5 stars
+        star.classList.add("active");
+
+        star.addEventListener("click", () => {
+          const ratingVal = parseInt(star.getAttribute("data-rating"));
+          currentSelectedRating = ratingVal;
+          
+          ratingStars.forEach(s => {
+            const val = parseInt(s.getAttribute("data-rating"));
+            if (val <= ratingVal) {
+              s.classList.add("active");
+            } else {
+              s.classList.remove("active");
+            }
+          });
+        });
+      });
+
+      // Direct Cloudinary Upload Trigger on attachment file change
+      reviewFileInput.addEventListener("change", async () => {
+        const file = reviewFileInput.files[0];
+        if (!file) return;
+
+        reviewImgStatus.textContent = "Uploading stay image...";
+        uploadLabel.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Uploading...';
+
+        try {
+          // Cloudinary Upload
+          uploadedCloudinaryUrl = await window.uploadImageToCloudinary(file);
+          reviewImgStatus.textContent = "Image uploaded successfully!";
+          uploadLabel.innerHTML = '<i class="fa-solid fa-image"></i> Image Attached';
+          window.showToast("Review photo uploaded successfully to Cloudinary.", "success");
+        } catch (err) {
+          console.error("Cloudinary upload failed:", err);
+          reviewImgStatus.textContent = "Upload failed.";
+          uploadLabel.innerHTML = '<i class="fa-solid fa-camera"></i> Try Again';
+          window.showToast(err.message || "Failed to upload image.", "error");
+        }
+      });
+
+      // Submit Review form logic
+      reviewForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        
+        if (typeof auth === "undefined" || !auth.currentUser) {
+          window.showToast("You must be signed in to submit reviews.", "error");
+          return;
+        }
+
+        const commentVal = document.getElementById("review-comment").value.trim();
+        if (!commentVal) return;
+
+        const user = auth.currentUser;
+        
+        const reviewData = {
+          hotelId: hotel.id,
+          userId: user.uid,
+          userName: user.displayName || "Traveler",
+          userImage: user.photoURL || "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&h=150&q=80",
+          rating: currentSelectedRating,
+          comment: commentVal,
+          reviewImage: uploadedCloudinaryUrl
+        };
+
+        const submitBtn = document.getElementById("submit-review-btn");
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Submitting...';
+
+        try {
+          // Save in Firebase Firestore
+          const savedReview = await window.addReview(reviewData);
+          
+          window.showToast("Review submitted successfully!", "success");
+          
+          // Clear inputs
+          document.getElementById("review-comment").value = "";
+          reviewFileInput.value = "";
+          reviewImgStatus.textContent = "";
+          uploadLabel.innerHTML = '<i class="fa-solid fa-camera"></i> Add Stay Photo';
+          uploadedCloudinaryUrl = "";
+          
+          // Instantly prepend to UI
+          prependReviewToUI(savedReview);
+        } catch (err) {
+          console.error("Failed to submit review:", err);
+          window.showToast("Failed to submit review. Try again.", "error");
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Submit Review';
+        }
+      });
+
+      // Render Reviews Ledger dynamically
+      async function loadHotelReviews() {
+        reviewsLedger.innerHTML = '<div style="text-align:center; padding: 20px;"><i class="fa-solid fa-spinner fa-spin" style="font-size:1.5rem; color:var(--primary);"></i><p style="margin-top:10px; font-size:0.9rem; color:var(--text-muted);">Fetching reviews...</p></div>';
+        
+        try {
+          const reviews = await window.getReviewsForHotel(hotel.id);
+          
+          if (reviews.length === 0) {
+            reviewsLedger.innerHTML = '<div style="text-align:center; padding: 30px; border:1px solid var(--border-glass); border-radius:var(--radius-md);"><p style="color:var(--text-muted); font-size:0.95rem;">No reviews yet. Be the first to share your experience!</p></div>';
+            return;
+          }
+
+          reviewsLedger.innerHTML = reviews.map(rev => {
+            const starsHTML = Array(5).fill(0).map((_, i) => 
+              i < rev.rating ? '<i class="fa-solid fa-star"></i>' : '<i class="fa-regular fa-star" style="color:var(--text-muted);"></i>'
+            ).join('');
+
+            const attachmentHTML = rev.reviewImage ? 
+              `<img src="${rev.reviewImage}" class="review-img-attachment" alt="Review stay photo" onclick="window.open('${rev.reviewImage}', '_blank')">` : '';
+
+            const revDate = rev.createdAt ? new Date(rev.createdAt).toLocaleDateString(undefined, {year: 'numeric', month: 'long', day: 'numeric'}) : 'Recently';
+
+            return `
+              <div class="review-item">
+                <img src="${rev.userImage}" class="review-user-img" alt="${rev.userName}">
+                <div class="review-body">
+                  <div class="review-top">
+                    <span class="review-user-name">${rev.userName}</span>
+                    <span class="review-date">${revDate}</span>
+                  </div>
+                  <div class="review-rating">
+                    ${starsHTML}
+                  </div>
+                  <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin-top: 4px;">
+                    ${rev.comment}
+                  </p>
+                  ${attachmentHTML}
+                </div>
+              </div>
+            `;
+          }).join('');
+        } catch (err) {
+          console.error("Failed to load reviews:", err);
+          reviewsLedger.innerHTML = '<p style="color:var(--danger); text-align:center;">Failed to load stay reviews.</p>';
+        }
+      }
+
+      function prependReviewToUI(rev) {
+        const existingPlaceholder = reviewsLedger.querySelector("div");
+        if (existingPlaceholder && existingPlaceholder.textContent.includes("No reviews yet")) {
+          reviewsLedger.innerHTML = "";
+        }
+
+        const starsHTML = Array(5).fill(0).map((_, i) => 
+          i < rev.rating ? '<i class="fa-solid fa-star"></i>' : '<i class="fa-regular fa-star" style="color:var(--text-muted);"></i>'
+        ).join('');
+
+        const attachmentHTML = rev.reviewImage ? 
+          `<img src="${rev.reviewImage}" class="review-img-attachment" alt="Review stay photo" onclick="window.open('${rev.reviewImage}', '_blank')">` : '';
+
+        const revDate = new Date().toLocaleDateString(undefined, {year: 'numeric', month: 'long', day: 'numeric'});
+
+        const revHTML = `
+          <div class="review-item" style="animation: slideIn 0.3s forwards;">
+            <img src="${rev.userImage}" class="review-user-img" alt="${rev.userName}">
+            <div class="review-body">
+              <div class="review-top">
+                <span class="review-user-name">${rev.userName}</span>
+                <span class="review-date">${revDate}</span>
+              </div>
+              <div class="review-rating">
+                ${starsHTML}
+              </div>
+              <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin-top: 4px;">
+                ${rev.comment}
+              </p>
+              ${attachmentHTML}
+            </div>
+          </div>
+        `;
+
+        reviewsLedger.insertAdjacentHTML('afterbegin', revHTML);
+      }
+
+      // Initial review load
+      loadHotelReviews();
+    });
+  </script>
+</body>
+</html>

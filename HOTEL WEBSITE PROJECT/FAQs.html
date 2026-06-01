@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQ & Support</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Poppins, sans-serif;
+    background: linear-gradient(135deg, #0F172A, #1E293B);
+    color: #E2E8F0;
+}
+
+.container {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 30px;
+}
+
+h1 {
+    text-align: center;
+    color: #3B82F6;
+}
+
+.faq {
+    margin-top: 20px;
+}
+
+.faq-item {
+    background: rgba(255,255,255,0.05);
+    margin-bottom: 10px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.faq-question {
+    padding: 15px;
+    cursor: pointer;
+    font-weight: bold;
+    background: rgba(255,255,255,0.08);
+}
+
+.faq-answer {
+    padding: 15px;
+    display: none;
+    color: #CBD5F5;
+}
+
+.contact {
+    margin-top: 40px;
+    padding: 20px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 10px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 8px;
+    outline: none;
+}
+
+button {
+    margin-top: 10px;
+    padding: 10px 20px;
+    border: none;
+    background: #3B82F6;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #2563EB;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>FAQ & Support</h1>
+
+    <div class="faq">
+
+        <div class="faq-item">
+            <div class="faq-question">How do I book a trip?</div>
+            <div class="faq-answer">Simply search your destination, choose a hotel, and click "Book Now".</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">Can I cancel my booking?</div>
+            <div class="faq-answer">Yes, you can cancel bookings depending on the policy.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">Is my payment secure?</div>
+            <div class="faq-answer">Yes, all payments are encrypted and secure.</div>
+        </div>
+
+    </div>
+
+    <div class="contact">
+        <h2>Contact Support</h2>
+        <input type="text" placeholder="Your Name">
+        <input type="email" placeholder="Your Email">
+        <textarea rows="4" placeholder="Your Message"></textarea>
+        <button onclick="sendMessage()">Send Message</button>
+    </div>
+
+</div>
+
+<script>
+document.querySelectorAll(".faq-question").forEach(item => {
+    item.addEventListener("click", () => {
+        let answer = item.nextElementSibling;
+        answer.style.display = answer.style.display === "block" ? "none" : "block";
+    });
+});
+
+function sendMessage() {
+    alert("Your message has been sent!");
+}
+</script>
+
+</body>
+</html>

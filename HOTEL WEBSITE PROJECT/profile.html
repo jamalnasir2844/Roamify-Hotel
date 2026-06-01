@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roamify - My Profile</title>
+  <!-- Google & FontAwesome Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Sticky Glass Navbar Header -->
+  <header class="scrolled">
+    <div class="container navbar">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-paper-plane"></i>
+        <span>Roamify</span>
+      </a>
+      
+      <nav>
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="search.html" class="nav-link">Explore</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Auth placeholder -->
+      <div id="nav-auth-container" class="nav-actions">
+        <a href="auth.html" class="glow-btn" style="padding: 10px 22px; font-size: 0.9rem; border-radius: 30px;">
+          <i class="fa-solid fa-right-to-bracket"></i> Sign In
+        </a>
+      </div>
+
+      <div class="mobile-toggle" id="mobile-toggle">
+        <i class="fa-solid fa-bars"></i>
+      </div>
+    </div>
+  </header>
+
+  <!-- Profile Layout Container -->
+  <div class="container profile-page-layout">
+    
+    <!-- Access Denied Guard Box -->
+    <div id="profile-access-denied" class="empty-state" style="display: none; margin-top: 100px;">
+      <i class="fa-solid fa-lock" style="color: var(--danger);"></i>
+      <h3>Access Denied</h3>
+      <p>Please log in to view and modify your premium profile information.</p>
+      <a href="auth.html" class="glow-btn">
+        <i class="fa-solid fa-right-to-bracket"></i> Sign In Now
+      </a>
+    </div>
+
+    <!-- Active Profile Form Grid -->
+    <div id="profile-active-card" class="profile-card glass" style="display: none;">
+      
+      <!-- Left side: Interactive Avatar Upload -->
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 16px;">
+        <div class="profile-avatar-container" id="profile-avatar-upload-trigger">
+          <img id="profile-user-avatar" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&h=150&q=80" alt="Avatar">
+          <div class="profile-avatar-overlay">
+            <i class="fa-solid fa-camera" style="font-size: 1.5rem;"></i>
+            <span>Upload Photo</span>
+          </div>
+        </div>
+        
+        <!-- Hidden File Input -->
+        <input type="file" id="profile-file-input" accept="image/*" style="display: none;">
+        
+        <span id="profile-upload-status" style="font-size: 0.8rem; color: var(--primary); font-weight: 700; text-align: center;"></span>
+        
+        <div style="text-align: center;">
+          <h3 id="profile-card-name" style="font-size: 1.25rem;">Concierge Traveler</h3>
+          <span style="font-size: 0.75rem; color: var(--secondary); font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;">Elite Member</span>
+        </div>
+      </div>
+
+      <!-- Right side: Profile fields -->
+      <div class="profile-form-area">
+        <div class="profile-form-header">
+          <h2>Profile Details</h2>
+          <p>Update your personal information to streamline future bookings.</p>
+        </div>
+
+        <form id="profile-details-form" class="auth-form" style="gap: 16px;">
+          <div class="booking-input-row">
+            <div class="booking-input-group">
+              <label for="profile-name">Full Name</label>
+              <input type="text" id="profile-name" class="booking-input" placeholder="John Doe" required>
+            </div>
+            <div class="booking-input-group">
+              <label for="profile-phone">Phone Number</label>
+              <input type="tel" id="profile-phone" class="booking-input" placeholder="+1 (555) 000-0000">
+            </div>
+          </div>
+
+          <div class="booking-input-group">
+            <label for="profile-email">Email Address (Read-only)</label>
+            <input type="email" id="profile-email" class="booking-input" style="opacity: 0.6; cursor: not-allowed;" readonly>
+          </div>
+
+          <div class="booking-input-row">
+            <div class="booking-input-group">
+              <label for="profile-city">City</label>
+              <input type="text" id="profile-city" class="booking-input" placeholder="New York">
+            </div>
+            <div class="booking-input-group">
+              <label for="profile-country">Country</label>
+              <input type="text" id="profile-country" class="booking-input" placeholder="United States">
+            </div>
+          </div>
+
+          <div style="border-top: 1px solid var(--border-glass); padding-top: 20px; display: flex; justify-content: flex-end; margin-top: 10px;">
+            <button type="submit" id="profile-submit-btn" class="glow-btn" style="padding: 12px 24px; border-radius: var(--radius-sm);">
+              <i class="fa-solid fa-floppy-disk"></i> Save Profile Details
+            </button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Firebase Scripts -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <!-- Main configs -->
+  <script src="firebase-config.js"></script>
+  <script src="hotels-data.js"></script>
+  <script src="script.js"></script>
+
+  <!-- Profile Interaction Logic -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const accessDeniedBox = document.getElementById("profile-access-denied");
+      const activeCard = document.getElementById("profile-active-card");
+      
+      const profileName = document.getElementById("profile-name");
+      const profilePhone = document.getElementById("profile-phone");
+      const profileEmail = document.getElementById("profile-email");
+      const profileCity = document.getElementById("profile-city");
+      const profileCountry = document.getElementById("profile-country");
+      
+      const cardName = document.getElementById("profile-card-name");
+      const userAvatar = document.getElementById("profile-user-avatar");
+      
+      const avatarUploadTrigger = document.getElementById("profile-avatar-upload-trigger");
+      const fileInput = document.getElementById("profile-file-input");
+      const uploadStatus = document.getElementById("profile-upload-status");
+      
+      const detailsForm = document.getElementById("profile-details-form");
+      const submitBtn = document.getElementById("profile-submit-btn");
+
+      // 1. Guard check auth state change
+      if (typeof auth !== "undefined") {
+        auth.onAuthStateChanged(async (user) => {
+          if (user) {
+            accessDeniedBox.style.display = "none";
+            activeCard.style.display = "flex";
+            
+            // Initial pre-fill
+            profileEmail.value = user.email || "";
+            profileName.value = user.displayName || "";
+            cardName.textContent = user.displayName || "Traveler";
+            if (user.photoURL) {
+              userAvatar.src = user.photoURL;
+            }
+
+            // Fetch custom Firestore fields
+            try {
+              const profile = await window.getUserProfile(user.uid);
+              if (profile) {
+                if (profile.name) {
+                  profileName.value = profile.name;
+                  cardName.textContent = profile.name;
+                }
+                if (profile.phone) profilePhone.value = profile.phone;
+                if (profile.city) profileCity.value = profile.city;
+                if (profile.country) profileCountry.value = profile.country;
+                if (profile.profileImage) {
+                  userAvatar.src = profile.profileImage;
+                }
+              }
+            } catch (err) {
+              console.warn("Could not load full profile from Firestore database:", err);
+            }
+          } else {
+            accessDeniedBox.style.display = "block";
+            activeCard.style.display = "none";
+          }
+        });
+      } else {
+        accessDeniedBox.style.display = "block";
+        activeCard.style.display = "none";
+      }
+
+      // 2. Click avatar uploads to Cloudinary
+      avatarUploadTrigger.addEventListener("click", () => {
+        fileInput.click();
+      });
+
+      fileInput.addEventListener("change", async () => {
+        const file = fileInput.files[0];
+        if (!file) return;
+
+        if (typeof auth === "undefined" || !auth.currentUser) return;
+        const uid = auth.currentUser.uid;
+
+        uploadStatus.textContent = "Uploading to Cloudinary...";
+        userAvatar.style.filter = "brightness(0.5)";
+
+        try {
+          // Cloudinary Upload
+          const cloudinaryUrl = await window.uploadImageToCloudinary(file);
+          
+          // Save link to Firestore database
+          await window.updateUserProfile(uid, {
+            profileImage: cloudinaryUrl
+          });
+
+          // Also update active Auth object display image for other panels
+          await auth.currentUser.updateProfile({
+            photoURL: cloudinaryUrl
+          });
+
+          userAvatar.src = cloudinaryUrl;
+          uploadStatus.textContent = "Avatar updated successfully!";
+          window.showToast("Profile avatar uploaded successfully to Cloudinary.", "success");
+
+          // Trigger navbar update
+          const navAvatar = document.querySelector(".user-avatar");
+          if (navAvatar) navAvatar.src = cloudinaryUrl;
+
+        } catch (err) {
+          console.error("Profile upload failed:", err);
+          uploadStatus.textContent = "Upload failed.";
+          window.showToast("Failed to upload avatar image. Try again.", "error");
+        } finally {
+          userAvatar.style.filter = "none";
+        }
+      });
+
+      // 3. Save profile form details
+      detailsForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        if (typeof auth === "undefined" || !auth.currentUser) return;
+        const user = auth.currentUser;
+
+        const nameVal = profileName.value.trim();
+        const phoneVal = profilePhone.value.trim();
+        const cityVal = profileCity.value.trim();
+        const countryVal = profileCountry.value.trim();
+
+        if (!nameVal) {
+          window.showToast("Please enter your name.", "error");
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving changes...';
+
+        try {
+          // Update Firestore
+          await window.updateUserProfile(user.uid, {
+            name: nameVal,
+            phone: phoneVal,
+            city: cityVal,
+            country: countryVal
+          });
+
+          // Update Auth display name
+          await user.updateProfile({
+            displayName: nameVal
+          });
+
+          cardName.textContent = nameVal;
+          window.showToast("Profile updated successfully in database.", "success");
+          
+          // Trigger navbar name update
+          const navProfileBtn = document.querySelector(".user-profile-btn span");
+          if (navProfileBtn) navProfileBtn.textContent = `Hi, ${nameVal.split(' ')[0]}`;
+          
+        } catch (err) {
+          console.error("Failed to update profile details:", err);
+          window.showToast("Failed to save profile changes. Please try again.", "error");
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Save Profile Details';
+        }
+      });
+
+    });
+  </script>
+</body>
+</html>

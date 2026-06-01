@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roamify - Authenticate</title>
+  <!-- Google Fonts & FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page-layout">
+
+  <!-- Toast Notifications Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Auth Glassmorphic Card Container -->
+  <div class="auth-card glass">
+    <div class="auth-header">
+      <div class="logo" style="justify-content: center; margin-bottom: 12px;">
+        <i class="fa-solid fa-paper-plane" style="color: var(--primary);"></i>
+        <span>Roamify</span>
+      </div>
+      <h1 id="auth-title">Welcome to Roamify</h1>
+      <p id="auth-subtitle">Discover the world's most premium destinations</p>
+    </div>
+
+    <!-- Sign In / Sign Up Selector Tabs -->
+    <div class="auth-tabs">
+      <div id="login-tab" class="auth-tab active">Sign In</div>
+      <div id="signup-tab" class="auth-tab">Sign Up</div>
+    </div>
+
+    <!-- Google Login Action -->
+    <button id="google-auth-btn" class="auth-google-btn">
+      <i class="fa-brands fa-google" style="color: #4285F4;"></i>
+      Continue with Google
+    </button>
+
+    <div class="auth-divider">Or use email</div>
+
+    <!-- Login Form -->
+    <form id="login-form" class="auth-form">
+      <div class="search-input-group">
+        <label for="login-email">Email Address</label>
+        <div class="search-input-wrapper">
+          <i class="fa-regular fa-envelope"></i>
+          <input type="email" id="login-email" placeholder="name@example.com" required>
+        </div>
+      </div>
+
+      <div class="search-input-group">
+        <label for="login-password">Password</label>
+        <div class="search-input-wrapper">
+          <i class="fa-solid fa-lock"></i>
+          <input type="password" id="login-password" placeholder="••••••••" required>
+        </div>
+      </div>
+
+      <button type="submit" class="glow-btn" style="width: 100%; justify-content: center; height: 50px; margin-top: 10px;">
+        <i class="fa-solid fa-right-to-bracket"></i> Sign In
+      </button>
+    </form>
+
+    <!-- Sign Up Form (hidden by default) -->
+    <form id="signup-form" class="auth-form" style="display: none;">
+      <div class="search-input-group">
+        <label for="signup-name">Full Name</label>
+        <div class="search-input-wrapper">
+          <i class="fa-regular fa-user"></i>
+          <input type="text" id="signup-name" placeholder="John Doe" required>
+        </div>
+      </div>
+
+      <div class="search-input-group">
+        <label for="signup-email">Email Address</label>
+        <div class="search-input-wrapper">
+          <i class="fa-regular fa-envelope"></i>
+          <input type="email" id="signup-email" placeholder="name@example.com" required>
+        </div>
+      </div>
+
+      <div class="search-input-group">
+        <label for="signup-phone">Phone Number</label>
+        <div class="search-input-wrapper">
+          <i class="fa-solid fa-phone"></i>
+          <input type="tel" id="signup-phone" placeholder="+1 (555) 000-0000" required>
+        </div>
+      </div>
+
+      <div class="search-input-group">
+        <label for="signup-password">Password</label>
+        <div class="search-input-wrapper">
+          <i class="fa-solid fa-lock"></i>
+          <input type="password" id="signup-password" placeholder="Min. 6 characters" required>
+        </div>
+      </div>
+
+      <button type="submit" class="glow-btn" style="width: 100%; justify-content: center; height: 50px; margin-top: 10px;">
+        <i class="fa-solid fa-user-plus"></i> Create Account
+      </button>
+    </form>
+
+    <div style="text-align: center; margin-top: 24px; font-size: 0.85rem;">
+      <a href="index.html" class="nav-link" style="color: var(--primary);"><i class="fa-solid fa-arrow-left" style="margin-right: 6px;"></i>Back to Homepage</a>
+    </div>
+  </div>
+
+  <!-- Firebase Scripts -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <!-- Config script -->
+  <script src="firebase-config.js"></script>
+
+  <!-- Auth logic -->
+  <script>
+    // Elements
+    const loginTab = document.getElementById("login-tab");
+    const signupTab = document.getElementById("signup-tab");
+    const loginForm = document.getElementById("login-form");
+    const signupForm = document.getElementById("signup-form");
+    const authTitle = document.getElementById("auth-title");
+    const authSubtitle = document.getElementById("auth-subtitle");
+    const googleAuthBtn = document.getElementById("google-auth-btn");
+    const toastContainer = document.getElementById("toast-container");
+
+    // Notification toast triggers
+    function showToast(message, type = "info") {
+      const toast = document.createElement("div");
+      toast.className = `toast ${type}`;
+      
+      let icon = '<i class="fa-solid fa-circle-info"></i>';
+      if (type === "success") icon = '<i class="fa-solid fa-circle-check"></i>';
+      if (type === "error") icon = '<i class="fa-solid fa-circle-exclamation"></i>';
+
+      toast.innerHTML = `${icon} <span>${message}</span>`;
+      toastContainer.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.animation = "slideIn 0.3s reverse forwards";
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+
+    // Toggle forms
+    loginTab.addEventListener("click", () => {
+      loginTab.classList.add("active");
+      signupTab.classList.remove("active");
+      loginForm.style.display = "flex";
+      signupForm.style.display = "none";
+      authTitle.textContent = "Welcome Back";
+      authSubtitle.textContent = "Sign in to access premium destinations";
+    });
+
+    signupTab.addEventListener("click", () => {
+      signupTab.classList.add("active");
+      loginTab.classList.remove("active");
+      signupForm.style.display = "flex";
+      loginForm.style.display = "none";
+      authTitle.textContent = "Create Account";
+      authSubtitle.textContent = "Start planning your ultimate journey today";
+    });
+
+    // Check if user is already logged in
+    if (auth) {
+      auth.onAuthStateChanged(user => {
+        if (user) {
+          showToast("Already logged in. Redirecting to home...", "success");
+          setTimeout(() => {
+            window.location.href = "index.html";
+          }, 1000);
+        }
+      });
+    }
+
+    // Login logic
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("login-email").value;
+      const password = document.getElementById("login-password").value;
+
+      if (!auth) {
+        showToast("Firebase services are offline.", "error");
+        return;
+      }
+
+      try {
+        await auth.signInWithEmailAndPassword(email, password);
+        showToast("Signed in successfully.", "success");
+        setTimeout(() => {
+          window.location.href = "index.html";
+        }, 1200);
+      } catch (err) {
+        console.error("Sign in error:", err);
+        showToast(err.message, "error");
+      }
+    });
+
+    // Signup logic
+    signupForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("signup-name").value;
+      const email = document.getElementById("signup-email").value;
+      const phone = document.getElementById("signup-phone").value;
+      const password = document.getElementById("signup-password").value;
+
+      if (password.length < 6) {
+        showToast("Password must be at least 6 characters.", "error");
+        return;
+      }
+
+      if (!auth || !db) {
+        showToast("Firebase services are offline.", "error");
+        return;
+      }
+
+      try {
+        const userCredential = await auth.createUserWithEmailAndPassword(email, password);
+        const user = userCredential.user;
+
+        // Save profile structure in Firestore users collection
+        await updateUserProfile(user.uid, {
+          name: name,
+          email: email,
+          phone: phone,
+          profileImage: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&h=150&q=80", // Default beautiful avatar
+          createdAt: new Date().toISOString()
+        });
+
+        showToast("Account created successfully.", "success");
+        setTimeout(() => {
+          window.location.href = "index.html";
+        }, 1200);
+      } catch (err) {
+        console.error("Sign up error:", err);
+        showToast(err.message, "error");
+      }
+    });
+
+    // Google Login Integration
+    googleAuthBtn.addEventListener("click", async () => {
+      if (!auth) {
+        showToast("Firebase Auth is unavailable.", "error");
+        return;
+      }
+
+      const provider = new firebase.auth.GoogleAuthProvider();
+      try {
+        const result = await auth.signInWithPopup(provider);
+        const user = result.user;
+
+        // Check if user already exists in Firestore database
+        const profile = await getUserProfile(user.uid);
+        if (!profile) {
+          // If a new user, seed initial data
+          await updateUserProfile(user.uid, {
+            name: user.displayName || "Google User",
+            email: user.email,
+            phone: user.phoneNumber || "",
+            profileImage: user.photoURL || "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&h=150&q=80",
+            createdAt: new Date().toISOString()
+          });
+        }
+
+        showToast(`Welcome back, ${user.displayName || 'Traveler'}!`, "success");
+        setTimeout(() => {
+          window.location.href = "index.html";
+        }, 1200);
+      } catch (err) {
+        console.error("Google auth error:", err);
+        showToast(err.message, "error");
+      }
+    });
+  </script>
+</body>
+</html>

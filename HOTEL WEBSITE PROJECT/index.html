@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roamify - Explore the World with Us</title>
+  <!-- FontAwesome & Outfit/Jakarta Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Premium Header & Glass Navigation Bar -->
+  <header>
+    <div class="container navbar">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-paper-plane"></i>
+        <span>Roamify</span>
+      </a>
+      
+      <!-- Nav Links -->
+      <nav>
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="index.html" class="nav-link active">Home</a></li>
+          <li><a href="search.html" class="nav-link">Explore</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- User Auth Panel (Populated dynamically by script.js) -->
+      <div id="nav-auth-container" class="nav-actions">
+        <!-- Temporary standard placeholder -->
+        <a href="auth.html" class="glow-btn" style="padding: 10px 22px; font-size: 0.9rem; border-radius: 30px;">
+          <i class="fa-solid fa-right-to-bracket"></i> Sign In
+        </a>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <div class="mobile-toggle" id="mobile-toggle">
+        <i class="fa-solid fa-bars"></i>
+      </div>
+    </div>
+  </header>
+
+  <!-- Fullscreen Hero Section -->
+  <section class="hero">
+    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80" class="hero-bg" alt="Luxury Travel Beach Background">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <span class="section-tag" style="color: var(--secondary); font-weight: 800; font-size: 0.95rem; margin-bottom: 0;">PREMIUM TRAVEL PLATFORM</span>
+      <h1 class="hero-title " >Explore the World with Us</h1>
+      <p class="hero-subtitle">Book stunning five-star resorts, private villas, and memorable getaways with curated luxury itineraries.</p>
+
+      <!-- Glassmorphic Booking Search Form Widget -->
+      <div class="search-widget glass">
+        <form id="hero-search-form" class="search-form-grid">
+          
+          <!-- Destination Picker -->
+          <div class="search-input-group">
+            <label for="destination">Where to?</label>
+            <div class="search-input-wrapper">
+              <i class="fa-solid fa-location-dot"></i>
+              <select id="destination" required>
+                <option value="" disabled selected>Select destination</option>
+                <option value="Maldives">Maldives</option>
+                <option value="Zermatt, Switzerland">Zermatt, Switzerland</option>
+                <option value="Tokyo, Japan">Tokyo, Japan</option>
+                <option value="New York, USA">New York, USA</option>
+                <option value="Positano, Italy">Positano, Italy</option>
+                <option value="Serengeti, Tanzania">Serengeti, Tanzania</option>
+                <option value="Santorini, Greece">Santorini, Greece</option>
+                <option value="Paris, France">Paris, France</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Dates Checkin -->
+          <div class="search-input-group">
+            <label for="checkin">Check-in</label>
+            <div class="search-input-wrapper">
+              <i class="fa-solid fa-calendar-days"></i>
+              <input type="date" id="checkin" required>
+            </div>
+          </div>
+
+          <!-- Dates Checkout -->
+          <div class="search-input-group">
+            <label for="checkout">Check-out</label>
+            <div class="search-input-wrapper">
+              <i class="fa-solid fa-calendar-days"></i>
+              <input type="date" id="checkout" required>
+            </div>
+          </div>
+
+          <!-- Guests Count -->
+          <div class="search-input-group">
+            <label for="guests">Guests</label>
+            <div class="search-input-wrapper">
+              <i class="fa-solid fa-user-group"></i>
+              <select id="guests">
+                <option value="1">1 Guest</option>
+                <option value="2" selected>2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4">4 Guests</option>
+                <option value="5">5 Guests</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Submit Trigger -->
+          <button type="submit" class="glow-btn">
+            <i class="fa-solid fa-magnifying-glass"></i> Search
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Destinations Grid -->
+  <section class="section-padding container">
+    <div class="section-header">
+      <span class="section-tag">Wanderlust Favorites</span>
+      <h2 class="section-title">Popular Destinations</h2>
+    </div>
+
+    <div class="destinations-grid">
+      <!-- Destination 1: Positano -->
+      <div class="destination-card" onclick="window.location.href='search.html?destination=Positano,%20Italy'">
+        <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=600&q=80" alt="Positano, Italy">
+        <div class="destination-card-overlay">
+          <h3 class="destination-name">Positano, Italy</h3>
+          <p class="destination-desc">Stunning cliffside villages, colorful beach chairs, and sweet local lemon trees along the Amalfi coast.</p>
+        </div>
+      </div>
+
+      <!-- Destination 2: Switzerland -->
+      <div class="destination-card" onclick="window.location.href='search.html?destination=Zermatt,%20Switzerland'">
+        <img src="https://images.unsplash.com/photo-1502784444187-359ac186c5bb?auto=format&fit=crop&w=600&q=80" alt="Zermatt, Switzerland">
+        <div class="destination-card-overlay">
+          <h3 class="destination-name">Zermatt, Switzerland</h3>
+          <p class="destination-desc">Panoramic snow summits, luxury wooden ski log lodges, and cozy fireplaces in the Swiss Alps.</p>
+        </div>
+      </div>
+
+      <!-- Destination 3: Maldives -->
+      <div class="destination-card" onclick="window.location.href='search.html?destination=Maldives'">
+        <img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?auto=format&fit=crop&w=600&q=80" alt="Maldives">
+        <div class="destination-card-overlay">
+          <h3 class="destination-name">The Maldives</h3>
+          <p class="destination-desc">Exclusive overwater glass floor suites, clear turquoise waters, and private white coral beaches.</p>
+        </div>
+      </div>
+
+      <!-- Destination 4: Japan -->
+      <div class="destination-card" onclick="window.location.href='search.html?destination=Tokyo,%20Japan'">
+        <img src="https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=600&q=80" alt="Tokyo, Japan">
+        <div class="destination-card-overlay">
+          <h3 class="destination-name">Tokyo, Japan</h3>
+          <p class="destination-desc">Futuristic high rises, traditional cherry blossom parks, and world-class Michelin star dining.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Deals (Dynamic Card List) -->
+  <section class="section-padding" style="background: rgba(30, 41, 59, 0.25); border-top: 1px solid var(--border-glass); border-bottom: 1px solid var(--border-glass);">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Best Offers This Month</span>
+        <h2 class="section-title">Featured Deals</h2>
+      </div>
+
+      <!-- Hotel Grid Placeholder -->
+      <div class="hotels-grid" id="featured-deals-grid">
+        <!-- Rendered by inline JavaScript from hotelsData -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Carousel Section -->
+  <section class="section-padding container">
+    <div class="section-header">
+      <span class="section-tag">Guest Experiences</span>
+      <h2 class="section-title">What Our Travelers Say</h2>
+    </div>
+
+    <!-- Review Slider Container -->
+    <div style="max-width: 800px; margin: 0 auto; position: relative;">
+      
+      <!-- Testimonials -->
+      <div id="testimonial-slide-box" style="display: flex; gap: 24px; overflow: hidden; padding: 12px 0;">
+        <!-- Testimonial 1 -->
+        <div class="glass" style="flex: 0 0 100%; border-radius: var(--radius-lg); padding: 40px; display: flex; flex-direction: column; gap: 20px; box-shadow: var(--shadow-md); transition: transform 0.5s ease;">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div style="display: flex; align-items: center; gap: 16px;">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&h=100&q=80" alt="Sarah Miller" style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary);">
+              <div>
+                <h4 style="font-size: 1.1rem;">Sarah Miller</h4>
+                <p style="font-size: 0.8rem; color: var(--text-muted);">Luxury Explorer</p>
+              </div>
+            </div>
+            <div style="color: var(--accent); font-size: 1rem;">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+          </div>
+          <p style="font-style: italic; color: var(--text-muted); line-height: 1.7; font-size: 1.05rem;">
+            "Roamify redefined our holiday. The booking was flawless, and the Maldives overwater resort recommended by their search was paradise. Our private beach dinner was unforgettable. Exceptional elite service all round!"
+          </p>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="glass" style="flex: 0 0 100%; border-radius: var(--radius-lg); padding: 40px; display: flex; flex-direction: column; gap: 20px; box-shadow: var(--shadow-md); transition: transform 0.5s ease; display: none;">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div style="display: flex; align-items: center; gap: 16px;">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&h=100&q=80" alt="David Chen" style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary);">
+              <div>
+                <h4 style="font-size: 1.1rem;">David Chen</h4>
+                <p style="font-size: 0.8rem; color: var(--text-muted);">Skiing Enthusiast</p>
+              </div>
+            </div>
+            <div style="color: var(--accent); font-size: 1rem;">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+          </div>
+          <p style="font-style: italic; color: var(--text-muted); line-height: 1.7; font-size: 1.05rem;">
+            "Finding our winter ski-in/ski-out lodge in Zermatt via Roamify was direct and simple. Real-time updates and clear amenities lists gave us perfect safety. Definitely booking my next trek here."
+          </p>
+        </div>
+
+        
+
+        
+      </div>
+      <!-- Testimonal 3 -->
+      
+      <!-- Navigation Indicators -->
+      <div style="display: flex; justify-content: center; gap: 10px; margin-top: 30px;">
+        <span id="dot-0" class="carousel-dot" style="width: 10px; height: 10px; border-radius: 50%; background: var(--primary); cursor: pointer;"></span>
+        <span id="dot-1" class="carousel-dot" style="width: 10px; height: 10px; border-radius: 50%; background: var(--border-glass); cursor: pointer;"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Newsletter & Call to Action (CTA) Banner -->
+  <section class="container" style="margin-bottom: 80px;">
+    <div class="glass" style="border-radius: var(--radius-xl); padding: 60px 40px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 24px; box-shadow: var(--shadow-lg);">
+      <span class="section-tag" style="margin-bottom: 0;">EXCLUSIVE TRAVEL INSIGHTS</span>
+      <h2 style="font-size: 2.5rem; max-width: 600px;">Unlock 15% Off Your Next Luxury Adventure</h2>
+      <p style="color: var(--text-muted); max-width: 550px; font-size: 1.05rem;">
+        Subscribe to our exclusive members-only newsletter and receive curated travel recommendations, first access to elite resort discounts, and custom escape guides.
+      </p>
+
+      <!-- Validation Form -->
+      <form id="newsletter-form" class="newsletter-form" style="width: 100%; max-width: 480px; margin-top: 8px;">
+        <div class="newsletter-input-group">
+          <input type="email" class="newsletter-input" placeholder="Your premium email address" required>
+          <button type="submit" class="newsletter-btn">Subscribe</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Premium Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <a href="index.html" class="footer-logo">
+          <i class="fa-solid fa-paper-plane"></i>
+          <span>Roamify</span>
+        </a>
+        <p class="footer-desc">Crafting elite bespoke travel and booking pathways for discerning explorers around the globe.</p>
+        <div class="social-links">
+          <a href="https://www.instagram.com/jamalking2844?igsh=MXczeGNoOXFtcWV3cw==" class="social-link"><i class="fa-brands fa-twitter"></i></a>
+          <a href="https://www.instagram.com/jamalking2844?igsh=MXczeGNoOXFtcWV3cw==" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://www.facebook.com/share/18vAvQrY56/" class="social-link"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="https://www.linkedin.com/in/muhammad-jamal-480139361?utm_source=share_via&utm_content=profile&utm_medium=member_android" class="social-link"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h5>Quick Links</h5>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="search.html">Explore Destinations</a></li>
+          <li><a href="about.html">Our Vision</a></li>
+          <li><a href="contact.html">Contact Support</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Support & Policy</h5>
+        <ul class="footer-links">
+          <li><a href="privacy.html">Privacy Charter</a></li>
+          <li><a href="privacy.html">Terms of Use</a></li>
+          <li><a href="BookGaruntee.html">Booking Guarantee</a></li>
+          <li><a href="FAQs.html">FAQ & Support</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Global Head Office</h5>
+        <p class="footer-desc" style="line-height: 1.7;">
+          <i class="fa-solid fa-location-dot" style="color: var(--primary); margin-right: 8px;"></i>Deans sadar road,peshawar, Pakistan
+        </p>
+        <p class="footer-desc">
+          <i class="fa-solid fa-envelope" style="color: var(--secondary); margin-right: 8px;"></i>assistant2844@gmail.com
+        </p>
+        <p class="footer-desc">
+          <i class="fa-solid fa-phone" style="color: var(--accent); margin-right: 8px;"></i> +92 3700917275
+        </p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Roamify Inc. All rights reserved.</p>
+      <div style="display: flex; gap: 24px;">
+        <a href="privacy.html">Privacy</a>
+        <a href="privacy.html">Terms</a>
+        <a href="BookGaruntee.html">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Firebase Scripts -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <!-- Platform configuration & main scripts -->
+  <script src="firebase-config.js"></script>
+  <script src="hotels-data.js"></script>
+  <script src="script.js"></script>
+
+  <!-- Homepage specific interactive actions -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Minimum date set to today for check-in / check-out
+      const checkin = document.getElementById("checkin");
+      const checkout = document.getElementById("checkout");
+      
+      if (checkin && checkout) {
+        const today = new Date().toISOString().split("T")[0];
+        checkin.min = today;
+        
+        checkin.addEventListener("change", () => {
+          checkout.min = checkin.value;
+        });
+      }
+
+      // 2. Search widget query forward
+      const searchForm = document.getElementById("hero-search-form");
+      if (searchForm) {
+        searchForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const dest = document.getElementById("destination").value;
+          const cin = checkin.value;
+          const cout = checkout.value;
+          const guests = document.getElementById("guests").value;
+
+          window.location.href = `search.html?destination=${encodeURIComponent(dest)}&checkin=${cin}&checkout=${cout}&guests=${guests}`;
+        });
+      }
+
+      // 3. Dynamic featured deals renderer
+      async function renderFeaturedDeals() {
+        const featuredGrid = document.getElementById("featured-deals-grid");
+        if (!featuredGrid) return;
+
+        let allStays = [...window.hotelsData];
+        try {
+          // Fetch custom admin stays from Firestore
+          const dbTrips = await window.getTrips();
+          if (dbTrips && dbTrips.length > 0) {
+            allStays = [...dbTrips, ...allStays];
+          }
+        } catch (err) {
+          console.warn("Could not load custom Firestore trips, showing mock data only:", err);
+        }
+
+        // Pick first 3 luxury hotels as featured deals
+        const featuredHotels = allStays.slice(0, 3);
+        featuredGrid.innerHTML = featuredHotels.map(hotel => `
+          <div class="hotel-card glass">
+            <div class="hotel-card-image">
+              <img src="${hotel.image}" alt="${hotel.name}">
+              <div class="hotel-card-rating">
+                <i class="fa-solid fa-star"></i>
+                <span>${hotel.rating}</span>
+              </div>
+            </div>
+            <div class="hotel-card-content">
+              <div class="hotel-card-location">
+                <i class="fa-solid fa-location-dot"></i>
+                <span>${hotel.location}</span>
+              </div>
+              <h3 class="hotel-card-title">${hotel.name}</h3>
+              <p class="hotel-card-desc">${hotel.description}</p>
+              
+              <div class="hotel-card-footer">
+                <div class="hotel-card-price">
+                  <span class="amount">$${hotel.price}</span>
+                  <span class="label">per night</span>
+                </div>
+                <button class="hotel-card-btn" onclick="window.location.href='details.html?id=${hotel.id}'">
+                  View Details <i class="fa-solid fa-arrow-right" style="margin-left:6px;"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+      
+      renderFeaturedDeals();
+
+      // 4. Testimonials Slider Toggle Action
+      const testimonialSlideBox = document.getElementById("testimonial-slide-box");
+      const dots = document.querySelectorAll(".carousel-dot");
+      if (testimonialSlideBox && dots.length > 0) {
+        const slides = testimonialSlideBox.children;
+        let currentIdx = 0;
+
+        const showSlide = (idx) => {
+          for (let i = 0; i < slides.length; i++) {
+            slides[i].style.display = i === idx ? "flex" : "none";
+          }
+          dots.forEach((dot, index) => {
+            dot.style.background = index === idx ? "var(--primary)" : "var(--border-glass)";
+          });
+        };
+
+        dots.forEach((dot, index) => {
+          dot.addEventListener("click", () => {
+            currentIdx = index;
+            showSlide(currentIdx);
+          });
+        });
+
+        // Autoplay carousel every 6 seconds
+        setInterval(() => {
+          currentIdx = (currentIdx + 1) % slides.length;
+          showSlide(currentIdx);
+        }, 6000);
+      }
+    });
+  </script>
+</body>
+</html>

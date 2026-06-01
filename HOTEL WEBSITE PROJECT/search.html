@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roamify - Explore Hotels & Stays</title>
+  <!-- Google & FontAwesome Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Glass Navbar Header -->
+  <header class="scrolled">
+    <div class="container navbar">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-paper-plane"></i>
+        <span>Roamify</span>
+      </a>
+      
+      <nav>
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="search.html" class="nav-link active">Explore</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Auth menu placeholder -->
+      <div id="nav-auth-container" class="nav-actions">
+        <a href="auth.html" class="glow-btn" style="padding: 10px 22px; font-size: 0.9rem; border-radius: 30px;">
+          <i class="fa-solid fa-right-to-bracket"></i> Sign In
+        </a>
+      </div>
+
+      <div class="mobile-toggle" id="mobile-toggle">
+        <i class="fa-solid fa-bars"></i>
+      </div>
+    </div>
+  </header>
+
+  <!-- Search and Dynamic Instant Filtering Layout -->
+  <div class="container search-page-layout">
+    
+    <!-- Collapsible Filter Sidebar -->
+    <aside class="filter-sidebar glass" id="filter-sidebar">
+      <div class="filter-title">
+        <span><i class="fa-solid fa-sliders" style="margin-right: 8px; color: var(--primary);"></i> Filters</span>
+        <button id="clear-filters-btn" style="font-size: 0.8rem; color: var(--primary); font-weight: 700; cursor: pointer;">Clear All</button>
+      </div>
+
+      <!-- Filter Section 1: Location Keyword -->
+      <div class="filter-section">
+        <h4 class="filter-section-title">Destination</h4>
+        <input type="text" id="filter-location" class="filter-search-input" placeholder="Search country or city...">
+      </div>
+
+      <!-- Filter Section 2: Max Budget Range Slider -->
+      <div class="filter-section">
+        <h4 class="filter-section-title">Max Price per night</h4>
+        <div class="price-range-container">
+          <input type="range" id="filter-price" class="price-range-slider" min="100" max="500" step="10" value="500">
+          <div class="price-range-labels">
+            <span>$100</span>
+            <span id="price-slider-label" style="font-weight: 800; color: var(--primary);">$500</span>
+            <span>$500</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter Section 3: Star Rating Checkboxes -->
+      <div class="filter-section">
+        <h4 class="filter-section-title">Rating Category</h4>
+        <div class="filter-checkbox-group">
+          <!-- 5 Stars -->
+          <label class="checkbox-label">
+            <input type="checkbox" class="rating-checkbox" value="5">
+            <span class="custom-checkbox"><i class="fa-solid fa-check"></i></span>
+            <span>Elite (4.8 - 5.0 ⭐)</span>
+          </label>
+          <!-- 4 Stars -->
+          <label class="checkbox-label">
+            <input type="checkbox" class="rating-checkbox" value="4">
+            <span class="custom-checkbox"><i class="fa-solid fa-check"></i></span>
+            <span>Premium (4.5 - 4.7 ⭐)</span>
+          </label>
+          <!-- 3 Stars -->
+          <label class="checkbox-label">
+            <input type="checkbox" class="rating-checkbox" value="3">
+            <span class="custom-checkbox"><i class="fa-solid fa-check"></i></span>
+            <span>Standard (< 4.5 ⭐)</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Filter Section 4: Sort Selector -->
+      <div class="filter-section">
+        <h4 class="filter-section-title">Sort By</h4>
+        <select id="sort-hotels" class="sort-select">
+          <option value="none">Default Matches</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="rating">Guest Rating</option>
+        </select>
+      </div>
+    </aside>
+
+    <!-- Main Results Dynamic Display Area -->
+    <main>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+        <div>
+          <h2 style="font-size: 1.75rem;" id="results-count-title">Loading Stays...</h2>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">Enjoy five-star luxury amenities and elite guarantees.</p>
+        </div>
+        
+        <!-- Mobile Open Filter Button -->
+        <button id="mobile-filter-toggle" class="glow-btn" style="display: none; padding: 10px 18px; border-radius: var(--radius-sm);">
+          <i class="fa-solid fa-sliders"></i> Filter Stays
+        </button>
+      </div>
+
+      <!-- Active Grid of Stays -->
+      <div class="hotels-grid" id="search-hotels-grid">
+        <!-- Rendered dynamically by script -->
+      </div>
+
+      <!-- Empty State Container -->
+      <div id="search-empty-state" class="empty-state" style="display: none; margin-top: 40px;">
+        <i class="fa-solid fa-face-frown"></i>
+        <h3>No Stays Match Your Filters</h3>
+        <p>Try clearing some criteria, adjusting the price budget, or widening your destination keywords.</p>
+        <button id="empty-state-reset-btn" class="glow-btn">Reset All Filters</button>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Firebase Scripts -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <!-- Main scripts -->
+  <script src="firebase-config.js"></script>
+  <script src="hotels-data.js"></script>
+  <script src="script.js"></script>
+
+  <!-- Filtering Control Logic -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Elements
+      const grid = document.getElementById("search-hotels-grid");
+      const emptyState = document.getElementById("search-empty-state");
+      const resultsCountTitle = document.getElementById("results-count-title");
+      
+      const filterLocation = document.getElementById("filter-location");
+      const filterPrice = document.getElementById("filter-price");
+      const priceSliderLabel = document.getElementById("price-slider-label");
+      const ratingCheckboxes = document.querySelectorAll(".rating-checkbox");
+      const sortSelect = document.getElementById("sort-hotels");
+      
+      const clearBtn = document.getElementById("clear-filters-btn");
+      const resetBtn = document.getElementById("empty-state-reset-btn");
+      const mobileFilterToggle = document.getElementById("mobile-filter-toggle");
+      const filterSidebar = document.getElementById("filter-sidebar");
+
+      // Adaptive display for mobile filters
+      const checkViewport = () => {
+        if (window.innerWidth <= 1024) {
+          mobileFilterToggle.style.display = "inline-flex";
+        } else {
+          mobileFilterToggle.style.display = "none";
+          filterSidebar.classList.remove("open");
+        }
+      };
+      window.addEventListener("resize", checkViewport);
+      checkViewport();
+
+      mobileFilterToggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        filterSidebar.classList.toggle("open");
+      });
+
+      // Close mobile filters when clicking outside
+      document.addEventListener("click", (e) => {
+        if (!filterSidebar.contains(e.target) && e.target !== mobileFilterToggle) {
+          filterSidebar.classList.remove("open");
+        }
+      });
+
+      // 1. Check URL query parameters to prepopulate search fields
+      const params = new URLSearchParams(window.location.search);
+      const urlDest = params.get("destination");
+      if (urlDest) {
+        filterLocation.value = urlDest;
+      }
+
+      // 2. Slider label update
+      filterPrice.addEventListener("input", () => {
+        priceSliderLabel.textContent = `$${filterPrice.value}`;
+        filterHotels();
+      });
+
+      // 3. Dynamic search initialization
+      let loadedStays = [];
+      async function initSearchPage() {
+        loadedStays = [...window.hotelsData];
+        try {
+          // Fetch custom admin stays from Firestore
+          const dbTrips = await window.getTrips();
+          if (dbTrips && dbTrips.length > 0) {
+            loadedStays = [...dbTrips, ...loadedStays];
+          }
+        } catch (err) {
+          console.warn("Error loading custom trips for search, mock data fallback:", err);
+        }
+        filterHotels();
+      }
+
+      function filterHotels() {
+        if (loadedStays.length === 0) return;
+
+        let filtered = [...loadedStays];
+
+        // A. Filter by Destination Keyword
+        const locVal = filterLocation.value.trim().toLowerCase();
+        if (locVal) {
+          filtered = filtered.filter(hotel => 
+            hotel.name.toLowerCase().includes(locVal) || 
+            hotel.location.toLowerCase().includes(locVal)
+          );
+        }
+
+        // B. Filter by Max Price
+        const maxPrice = parseInt(filterPrice.value);
+        filtered = filtered.filter(hotel => hotel.price <= maxPrice);
+
+        // C. Filter by Ratings Checkboxes
+        const checkedRatings = Array.from(ratingCheckboxes)
+          .filter(cb => cb.checked)
+          .map(cb => parseInt(cb.value));
+
+        if (checkedRatings.length > 0) {
+          filtered = filtered.filter(hotel => {
+            if (checkedRatings.includes(5) && hotel.rating >= 4.8) return true;
+            if (checkedRatings.includes(4) && hotel.rating >= 4.5 && hotel.rating < 4.8) return true;
+            if (checkedRatings.includes(3) && hotel.rating < 4.5) return true;
+            return false;
+          });
+        }
+
+        // D. Sort results
+        const sortVal = sortSelect.value;
+        if (sortVal === "price-low") {
+          filtered.sort((a, b) => a.price - b.price);
+        } else if (sortVal === "price-high") {
+          filtered.sort((a, b) => b.price - a.price);
+        } else if (sortVal === "rating") {
+          filtered.sort((a, b) => b.rating - a.rating);
+        }
+
+        // E. Render items
+        renderHotels(filtered);
+      }
+
+      // 4. Hotel Cards Generator
+      function renderHotels(hotels) {
+        if (hotels.length === 0) {
+          grid.style.display = "none";
+          emptyState.style.display = "block";
+          resultsCountTitle.textContent = "No stays available";
+          return;
+        }
+
+        grid.style.display = "grid";
+        emptyState.style.display = "none";
+        resultsCountTitle.textContent = `${hotels.length} luxury stay${hotels.length > 1 ? 's' : ''} found`;
+
+        grid.innerHTML = hotels.map(hotel => `
+          <div class="hotel-card glass">
+            <div class="hotel-card-image">
+              <img src="${hotel.image}" alt="${hotel.name}">
+              <div class="hotel-card-rating">
+                <i class="fa-solid fa-star"></i>
+                <span>${hotel.rating}</span>
+              </div>
+            </div>
+            <div class="hotel-card-content">
+              <div class="hotel-card-location">
+                <i class="fa-solid fa-location-dot"></i>
+                <span>${hotel.location}</span>
+              </div>
+              <h3 class="hotel-card-title">${hotel.name}</h3>
+              <p class="hotel-card-desc">${hotel.description}</p>
+              
+              <div class="hotel-card-footer">
+                <div class="hotel-card-price">
+                  <span class="amount">$${hotel.price}</span>
+                  <span class="label">per night</span>
+                </div>
+                <button class="hotel-card-btn" onclick="window.location.href='details.html?id=${hotel.id}'">
+                  View Details <i class="fa-solid fa-arrow-right" style="margin-left:6px;"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // 5. Reset/Clear actions
+      function resetAll() {
+        filterLocation.value = "";
+        filterPrice.value = 500;
+        priceSliderLabel.textContent = "$500";
+        ratingCheckboxes.forEach(cb => cb.checked = false);
+        sortSelect.value = "none";
+        filterHotels();
+      }
+
+      clearBtn.addEventListener("click", resetAll);
+      resetBtn.addEventListener("click", resetAll);
+
+      // Attach dynamic listeners to inputs
+      filterLocation.addEventListener("keyup", filterHotels);
+      ratingCheckboxes.forEach(cb => cb.addEventListener("change", filterHotels));
+      sortSelect.addEventListener("change", filterHotels);
+
+      // Trigger initial filter load
+      initSearchPage();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roamify - Contact Support</title>
+  <!-- Google & FontAwesome Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Sticky Navbar Header -->
+  <header class="scrolled">
+    <div class="container navbar">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-paper-plane"></i>
+        <span>Roamify</span>
+      </a>
+      
+      <nav>
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="search.html" class="nav-link">Explore</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="contact.html" class="nav-link active">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Auth placeholder -->
+      <div id="nav-auth-container" class="nav-actions">
+        <a href="auth.html" class="glow-btn" style="padding: 10px 22px; font-size: 0.9rem; border-radius: 30px;">
+          <i class="fa-solid fa-right-to-bracket"></i> Sign In
+        </a>
+      </div>
+
+      <div class="mobile-toggle" id="mobile-toggle">
+        <i class="fa-solid fa-bars"></i>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contact layout Section -->
+  <div class="container contact-layout">
+    
+    <!-- Left column: Info details and Maps -->
+    <div class="contact-info-cards">
+      <div>
+        <span class="section-tag" style="margin-bottom: 0;">CONCIERGE DESK</span>
+        <h1 style="font-size: 2.25rem; margin-top: 4px; margin-bottom: 12px;">Get in Touch</h1>
+        <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; margin-bottom: 24px;">
+          Our direct support desk operates round the clock. Let us assist you with customized bookings, resort requests, or platform support.
+        </p>
+      </div>
+
+      <!-- Card 1: Phone -->
+      <div class="contact-info-card glass">
+        <i class="fa-solid fa-phone"></i>
+        <div>
+          <h4>Direct Hotline</h4>
+          <p>+1 (800) 555-ROAM</p>
+          <span style="font-size:0.75rem; color:var(--text-muted);">Toll-free, 24/7 global support</span>
+        </div>
+      </div>
+
+      <!-- Card 2: Email -->
+      <div class="contact-info-card glass">
+        <i class="fa-solid fa-envelope"></i>
+        <div>
+          <h4>Concierge Email</h4>
+          <p>concierge@roamify.com</p>
+          <span style="font-size:0.75rem; color:var(--text-muted);">Replies within 60 minutes guaranteed</span>
+        </div>
+      </div>
+
+      <!-- Card 3: Address -->
+      <div class="contact-info-card glass">
+        <i class="fa-solid fa-location-dot"></i>
+        <div>
+          <h4>Global Office</h4>
+          <p>747 Prestige Boulevard, Suite 500, New York</p>
+          <span style="font-size:0.75rem; color:var(--text-muted);">Corporate Headquarters</span>
+        </div>
+      </div>
+
+      <!-- Interactive OSM Map Embed -->
+      <div class="map-container glass">
+        <iframe 
+          width="100%" 
+          height="100%" 
+          frameborder="0" 
+          scrolling="no" 
+          marginheight="0" 
+          marginwidth="0" 
+          src="https://maps.google.com/maps?width=100%25&amp;height=350&amp;hl=en&amp;q=New%20York%20Times%20Square+(Roamify%20Headquarters)&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"
+          style="border: 0; filter: grayscale(1) invert(0.9) contrast(1.2);">
+        </iframe>
+      </div>
+    </div>
+
+    <!-- Right column: Message Form -->
+    <div class="booking-form-box glass" style="height: fit-content; margin-top: auto; margin-bottom: auto;">
+      <h3 style="font-size: 1.5rem; margin-bottom: 8px;"><i class="fa-solid fa-envelope-open-text" style="color: var(--primary); margin-right: 8px;"></i> Send a Message</h3>
+      <p style="color: var(--text-muted); font-size: 0.90rem; margin-bottom: 24px;">Please fill out this safe contact form and we will review your request shortly.</p>
+      
+      <form id="contact-message-form" class="auth-form" style="gap: 16px;">
+        <div class="search-input-group">
+          <label for="contact-name">Full Name</label>
+          <div class="search-input-wrapper">
+            <i class="fa-regular fa-user"></i>
+            <input type="text" id="contact-name" name="from_name" placeholder="John Doe" required>
+          </div>
+        </div>
+
+        <div class="search-input-group">
+          <label for="contact-email">Email Address</label>
+          <div class="search-input-wrapper">
+            <i class="fa-regular fa-envelope"></i>
+            <input type="email" id="contact-email" name="reply_to" placeholder="name@example.com" required>
+          </div>
+        </div>
+
+        <div class="search-input-group">
+          <label for="contact-subject">Subject</label>
+          <div class="search-input-wrapper">
+            <i class="fa-solid fa-circle-info"></i>
+            <input type="text" id="contact-subject" name="subject" placeholder="E.g., Bespoke honeymoon package, resort booking issue..." required>
+          </div>
+        </div>
+
+        <div class="search-input-group">
+          <label for="contact-msg">Message</label>
+          <textarea id="contact-msg" name="message" class="booking-input" style="height: 120px; resize: none; background: rgba(255,255,255,0.05); padding-left: 16px;" placeholder="Describe your request in detail..." required></textarea>
+        </div>
+
+        <button type="submit" id="contact-submit-btn" class="glow-btn" style="width: 100%; justify-content: center; height: 50px; margin-top: 10px;">
+          <i class="fa-solid fa-paper-plane"></i> Send Premium Message
+        </button>
+      </form>
+    </div>
+
+  </div>
+
+  <!-- Footer Banner -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <a href="index.html" class="footer-logo">
+          <i class="fa-solid fa-paper-plane"></i>
+          <span>Roamify</span>
+        </a>
+        <p class="footer-desc">Crafting elite bespoke travel and booking pathways for discerning explorers around the globe.</p>
+        <div class="social-links">
+          <a href="#" class="social-link"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social-link"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="social-link"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h5>Quick Links</h5>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="search.html">Explore Destinations</a></li>
+          <li><a href="about.html">Our Vision</a></li>
+          <li><a href="contact.html">Contact Support</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Support & Policy</h5>
+        <ul class="footer-links">
+          <li><a href="#">Privacy Charter</a></li>
+          <li><a href="#">Terms of Use</a></li>
+          <li><a href="#">Booking Guarantee</a></li>
+          <li><a href="#">FAQ & Support</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Global Head Office</h5>
+        <p class="footer-desc" style="line-height: 1.7;">
+          <i class="fa-solid fa-location-dot" style="color: var(--primary); margin-right: 8px;"></i> 747 Prestige Boulevard, Suite 500, New York, NY 10001
+        </p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Roamify Inc. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Firebase Scripts -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <!-- Main scripts -->
+  <script src="firebase-config.js"></script>
+  <script src="hotels-data.js"></script>
+  <script src="script.js"></script>
+
+  <!-- Interactive Contact Script -->
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@2/dist/email.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  if (typeof emailjs !== 'undefined') {
+    emailjs.init('kXf-rBKWnwWloAC5h');
+  }
+  const contactForm = document.getElementById('contact-message-form');
+  const submitBtn = document.getElementById('contact-submit-btn');
+
+  // Auto-prefill if logged in
+  if (typeof auth !== 'undefined') {
+    auth.onAuthStateChanged(user => {
+      if (user) {
+        document.getElementById('contact-name').value = user.displayName || '';
+        document.getElementById('contact-email').value = user.email || '';
+      }
+    });
+  }
+
+  contactForm.addEventListener('submit', e => {
+    e.preventDefault();
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
+    emailjs.sendForm('service_w3c9rjz', 'template_z8n3ljw', contactForm)
+      .then(() => {
+        window.showToast('Message sent successfully! Our concierge desk will reply shortly.', 'success');
+        contactForm.reset();
+      })
+      .catch(error => {
+        console.error('EmailJS error:', error);
+        window.showToast('Failed to send message. Please try again later.', 'error');
+      })
+      .finally(() => {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Send Premium Message';
+      });
+  });
+});
+</script>
+</body>
+</html>

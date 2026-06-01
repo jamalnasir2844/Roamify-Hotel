@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roamify - Our Story & Vision</title>
+  <!-- Google & FontAwesome Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Sticky Navbar Header -->
+  <header class="scrolled">
+    <div class="container navbar">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-paper-plane"></i>
+        <span>Roamify</span>
+      </a>
+      
+      <nav>
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="search.html" class="nav-link">Explore</a></li>
+          <li><a href="about.html" class="nav-link active">About</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Auth placeholder -->
+      <div id="nav-auth-container" class="nav-actions">
+        <a href="auth.html" class="glow-btn" style="padding: 10px 22px; font-size: 0.9rem; border-radius: 30px;">
+          <i class="fa-solid fa-right-to-bracket"></i> Sign In
+        </a>
+      </div>
+
+      <div class="mobile-toggle" id="mobile-toggle">
+        <i class="fa-solid fa-bars"></i>
+      </div>
+    </div>
+  </header>
+
+  <!-- About Vision Layout -->
+  <main class="container" style="padding-top: 120px; padding-bottom: 80px;">
+    
+    <!-- Vision Intro Grid -->
+    <div class="about-grid">
+      <div>
+        <span class="section-tag" style="margin-bottom: 0;">ELITE HERITAGE</span>
+        <h1 style="font-size: 2.75rem; margin-top: 6px; margin-bottom: 18px;" class="text-gradient">Our Vision & Journey</h1>
+        <p style="color: var(--text-muted); line-height: 1.8; font-size: 1.05rem; margin-bottom: 16px;">
+          Roamify was founded with a singular, clear directive: to democratize access to five-star accommodations while maintaining a flawless level of custom luxury services. We believe that booking a vacation should be as therapeutic and fluid as the stay itself.
+        </p>
+        <p style="color: var(--text-muted); line-height: 1.8; font-size: 1.05rem;">
+          By marrying real-time search queries with customizable Firestore ledgers and responsive design structures, we guarantee that your global expeditions are safe, guaranteed, and tailored precisely to your budget and aesthetic desires.
+        </p>
+      </div>
+      <img src="https://images.unsplash.com/photo-1470756544705-1848092fbe5f?q=80&w=1378&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="about-img" alt="Luxury Travel Yacht Vision">
+    </div>
+
+    <!-- Core Values Section -->
+    <section class="section-padding" style="border-top:1px solid var(--border-glass); border-bottom:1px solid var(--border-glass); margin-bottom: 60px;">
+      <div class="section-header">
+        <span class="section-tag">GUIDING PILLARS</span>
+        <h2 class="section-title">Our Core Values</h2>
+      </div>
+
+      <div class="destinations-grid">
+        <!-- Value 1: Bespoke Stays -->
+        <div class="glass" style="border-radius: var(--radius-lg); padding: 32px; text-align: center; display: flex; flex-direction: column; gap: 16px; box-shadow: var(--shadow-md);">
+          <div style="width: 50px; height: 50px; background: rgba(59, 130, 246, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary); font-size: 1.5rem; margin: 0 auto;">
+            <i class="fa-solid fa-crown"></i>
+          </div>
+          <h3 style="font-size: 1.25rem;">Elite curation</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6;">We personally vet every hotel profile and overwater suite in our directory, ensuring only top-tier comfort ratings are offered.</p>
+        </div>
+
+        <!-- Value 2: Bespoke concierge support -->
+        <div class="glass" style="border-radius: var(--radius-lg); padding: 32px; text-align: center; display: flex; flex-direction: column; gap: 16px; box-shadow: var(--shadow-md);">
+          <div style="width: 50px; height: 50px; background: rgba(6, 182, 212, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--secondary); font-size: 1.5rem; margin: 0 auto;">
+            <i class="fa-solid fa-headset"></i>
+          </div>
+          <h3 style="font-size: 1.25rem;">Bespoke Concierge</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6;">Our dedicated support officers operate round the clock. Expect rapid feedback on dietary needs, arrivals, and booking transfers.</p>
+        </div>
+
+        <!-- Value 3: Transparent Billing -->
+        <div class="glass" style="border-radius: var(--radius-lg); padding: 32px; text-align: center; display: flex; flex-direction: column; gap: 16px; box-shadow: var(--shadow-md);">
+          <div style="width: 50px; height: 50px; background: rgba(245, 158, 11, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--accent); font-size: 1.5rem; margin: 0 auto;">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <h3 style="font-size: 1.25rem;">Absolute Trust</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6;">No hidden fees. Every taxes and resort calculation is made real-time. Zero-penalty cancellations on confirmed reservations.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline of progress -->
+    <section style="margin-bottom: 60px;">
+      <div class="section-header">
+        <span class="section-tag">PLATFORM TIMELINE</span>
+        <h2 class="section-title">Milestones We Shared</h2>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-year">2022</div>
+          <p class="timeline-desc" style="font-size: 0.95rem; line-height: 1.6; max-width: 600px;">
+            Roamify was launched by a collective of luxury travel agents and technical designers. Secured initial funding and listed first 100 properties across POSITANO and MALDIVES.
+          </p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2024</div>
+          <p class="timeline-desc" style="font-size: 0.95rem; line-height: 1.6; max-width: 600px;">
+            Introduced real-time client-side sorting systems. Set up Google Auth and Cloudinary integrations enabling users to upload verified review photo logs directly to Firestore databases.
+          </p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2026</div>
+          <p class="timeline-desc" style="font-size: 0.95rem; line-height: 1.6; max-width: 600px;">
+            Reached a milestone of 250k premium members. Established bespoke partnerships with Michelin-starred resorts and yacht charters across Maldives and Europe.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer Banner -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <a href="index.html" class="footer-logo">
+          <i class="fa-solid fa-paper-plane"></i>
+          <span>Roamify</span>
+        </a>
+        <p class="footer-desc">Crafting elite bespoke travel and booking pathways for discerning explorers around the globe.</p>
+      </div>
+
+      <div class="footer-col">
+        <h5>Quick Links</h5>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="search.html">Explore Destinations</a></li>
+          <li><a href="about.html">Our Vision</a></li>
+          <li><a href="contact.html">Contact Support</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Support & Policy</h5>
+        <ul class="footer-links">
+          <li><a href="#">Privacy Charter</a></li>
+          <li><a href="#">Terms of Use</a></li>
+          <li><a href="#">Booking Guarantee</a></li>
+          <li><a href="#">FAQ & Support</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Global Head Office</h5>
+        <p class="footer-desc" style="line-height: 1.7;">
+          <i class="fa-solid fa-location-dot" style="color: var(--primary); margin-right: 8px;"></i> 747 Prestige Boulevard, Suite 500, New York, NY 10001
+        </p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Roamify Inc. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Firebase Scripts -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <!-- Main scripts -->
+  <script src="firebase-config.js"></script>
+  <script src="hotels-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

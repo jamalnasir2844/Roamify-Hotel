@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roamify - My Bookings</title>
+  <!-- Google & FontAwesome Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Interactive Cancellation Confirmation Modal -->
+  <div id="confirm-modal" class="modal-overlay">
+    <div class="modal-card glass">
+      <div class="modal-icon warning">
+        <i class="fa-solid fa-circle-exclamation"></i>
+      </div>
+      <h3 class="modal-title">Cancel Reservation?</h3>
+      <p class="modal-desc">Are you sure you want to cancel your stay? This action will release your resort room guarantee.</p>
+      <div class="modal-actions">
+        <button id="modal-cancel-no" class="modal-btn cancel">No, Keep Room</button>
+        <button id="modal-cancel-yes" class="modal-btn confirm">Yes, Cancel Stay</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Glass Navbar Header -->
+  <header class="scrolled">
+    <div class="container navbar">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-paper-plane"></i>
+        <span>Roamify</span>
+      </a>
+      
+      <nav>
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="search.html" class="nav-link">Explore</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Auth placeholder -->
+      <div id="nav-auth-container" class="nav-actions">
+        <a href="auth.html" class="glow-btn" style="padding: 10px 22px; font-size: 0.9rem; border-radius: 30px;">
+          <i class="fa-solid fa-right-to-bracket"></i> Sign In
+        </a>
+      </div>
+
+      <div class="mobile-toggle" id="mobile-toggle">
+        <i class="fa-solid fa-bars"></i>
+      </div>
+    </div>
+  </header>
+
+  <!-- My Bookings List Ledger -->
+  <div class="container bookings-page-layout">
+    
+    <div class="bookings-header">
+      <span class="section-tag" style="margin-bottom: 0;">MEMBERS AREA</span>
+      <h1 style="font-size: 2.25rem; margin-top: 4px;">My Bookings</h1>
+      <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 4px;">View and manage your active and past reservations.</p>
+    </div>
+
+    <!-- Booking Cards Container -->
+    <div id="bookings-ledger-box">
+      <!-- Loading indicator -->
+      <div style="text-align: center; padding: 60px 0;">
+        <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 2rem; color: var(--primary);"></i>
+        <p style="margin-top: 16px; color: var(--text-muted); font-size: 0.95rem;">Retrieving your bookings...</p>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div id="bookings-empty-state" class="empty-state" style="display: none;">
+      <i class="fa-solid fa-suitcase-rolling"></i>
+      <h3>No Bookings Registered</h3>
+      <p>You haven't scheduled any luxury adventures yet. Let's find your dream escape.</p>
+      <a href="search.html" class="glow-btn">
+        <i class="fa-solid fa-compass"></i> Explore Stays
+      </a>
+    </div>
+
+  </div>
+
+  <!-- Firebase Scripts -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <!-- Main scripts -->
+  <script src="firebase-config.js"></script>
+  <script src="hotels-data.js"></script>
+  <script src="script.js"></script>
+
+  <!-- Ledger Interactive Logic -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const ledgerBox = document.getElementById("bookings-ledger-box");
+      const emptyState = document.getElementById("bookings-empty-state");
+      
+      const confirmModal = document.getElementById("confirm-modal");
+      const modalYes = document.getElementById("modal-cancel-yes");
+      const modalNo = document.getElementById("modal-cancel-no");
+
+      let activeBookingIdToCancel = null;
+
+      // 1. Authentication monitor
+      if (typeof auth !== "undefined") {
+        auth.onAuthStateChanged(async (user) => {
+          const uid = user ? user.uid : "guest";
+          loadBookings(uid);
+        });
+      } else {
+        // Fallback for standard guests
+        loadBookings("guest");
+      }
+
+      // 2. Load and render bookings
+      async function loadBookings(uid) {
+        try {
+          const bookings = await window.getUserBookings(uid);
+          
+          if (bookings.length === 0) {
+            ledgerBox.style.display = "none";
+            emptyState.style.display = "block";
+            return;
+          }
+
+          ledgerBox.style.display = "block";
+          emptyState.style.display = "none";
+
+          ledgerBox.innerHTML = bookings.map(book => {
+            const cin = new Date(book.checkIn).toLocaleDateString(undefined, {year: 'numeric', month: 'short', day: 'numeric'});
+            const cout = new Date(book.checkOut).toLocaleDateString(undefined, {year: 'numeric', month: 'short', day: 'numeric'});
+            
+            const isConfirmed = book.status === "Confirmed";
+            const badgeClass = isConfirmed ? 'confirmed' : 'cancelled';
+            
+            const actionButton = isConfirmed ? 
+              `<div class="booking-ledger-actions">
+                <button class="cancel-booking-btn" onclick="triggerCancellation('${book.id}')">Cancel Reservation</button>
+              </div>` : '';
+
+            return `
+              <div class="booking-ledger-item glass" id="item-${book.id}">
+                <img src="${book.hotelImage}" class="booking-ledger-img" alt="${book.hotelName}">
+                <div class="booking-ledger-content">
+                  <div class="booking-ledger-top">
+                    <h3 class="booking-ledger-title">${book.hotelName}</h3>
+                    <span class="booking-status-badge ${badgeClass}" id="badge-${book.id}">${book.status}</span>
+                  </div>
+                  
+                  <div class="booking-ledger-details">
+                    <span><i class="fa-regular fa-calendar"></i> Check-in: <strong>${cin}</strong></span>
+                    <span><i class="fa-regular fa-calendar"></i> Check-out: <strong>${cout}</strong></span>
+                    <span><i class="fa-solid fa-user-group"></i> Guests: <strong>${book.guests}</strong></span>
+                    <span><i class="fa-solid fa-credit-card"></i> Total Paid: <strong>$${book.totalPrice}</strong></span>
+                  </div>
+
+                  <div style="font-size:0.8rem; color:var(--text-muted); margin-top:8px;">
+                    <i class="fa-regular fa-user" style="color:var(--primary);"></i> Reservation for <strong>${book.name}</strong> (${book.email})
+                  </div>
+
+                  ${actionButton}
+                </div>
+              </div>
+            `;
+          }).join('');
+        } catch (err) {
+          console.error("Failed to load user bookings ledger:", err);
+          ledgerBox.innerHTML = '<p style="color:var(--danger); text-align:center; padding: 40px 0;">Error fetching your bookings list.</p>';
+        }
+      }
+
+      // 3. Confirm Modal trigger
+      window.triggerCancellation = (bookingId) => {
+        activeBookingIdToCancel = bookingId;
+        confirmModal.classList.add("show");
+      };
+
+      modalNo.addEventListener("click", () => {
+        confirmModal.classList.remove("show");
+        activeBookingIdToCancel = null;
+      });
+
+      modalYes.addEventListener("click", async () => {
+        if (!activeBookingIdToCancel) return;
+
+        modalYes.disabled = true;
+        modalYes.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Cancelling...';
+
+        try {
+          await window.cancelBooking(activeBookingIdToCancel);
+          
+          window.showToast("Reservation cancelled successfully.", "success");
+          
+          // Instantly update badge and hide cancel button in UI
+          const badge = document.getElementById(`badge-${activeBookingIdToCancel}`);
+          if (badge) {
+            badge.textContent = "Cancelled";
+            badge.className = "booking-status-badge cancelled";
+          }
+
+          const item = document.getElementById(`item-${activeBookingIdToCancel}`);
+          if (item) {
+            const actions = item.querySelector(".booking-ledger-actions");
+            if (actions) actions.remove();
+          }
+
+        } catch (err) {
+          console.error("Failed to cancel stay:", err);
+          window.showToast("Failed to cancel stay. Please try again.", "error");
+        } finally {
+          confirmModal.classList.remove("show");
+          modalYes.disabled = false;
+          modalYes.innerHTML = 'Yes, Cancel Stay';
+          activeBookingIdToCancel = null;
+        }
+      });
+
+    });
+  </script>
+</body>
+</html>
